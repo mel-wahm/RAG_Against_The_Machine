@@ -9,7 +9,7 @@ from src.models import (
     MinimalSource,
 )
 from src.indexer import Indexer
-from src.embedding import Embedder
+# from src.embedding import Embedder
 import numpy as np
 
 
@@ -17,7 +17,7 @@ class Retriever:
     def __init__(self, index: Indexer, emb: np.ndarray) -> None:
         self.index = index
         self.chunks_emb = emb
-        self.emb = Embedder(index)
+        # self.emb = Embedder(index)
 
     def rrf(self, lex: list[int],
             emb: list[int], k: int) -> list[int]:
@@ -25,8 +25,8 @@ class Retriever:
         for s in dic:
             for score in (lex, emb):
                 if s in score:
-                    mult = 1 if score == emb else 1.3
-                    dic[s] += (1 / (60 + score.index(s))) * mult
+                    # mult = 1 if score == emb else 1.3
+                    dic[s] += (1 / (60 + score.index(s)))
         return (sorted(dic, key=lambda x: dic[x], reverse=True)[:k])
 
     def search_emb(self, query: str, k: int) -> list[int]:
@@ -36,9 +36,9 @@ class Retriever:
 
     def search_query(self, query: str, k: int) -> list[MinimalSource]:
         lex_top_scores = self.index.bm25(query, k)
-        emb_scores = self.search_emb(query, k)
-        top_scores = self.rrf(lex_top_scores, emb_scores, k)
-        return [self.index.chunks[chunk] for chunk in top_scores]
+        # emb_scores = self.search_emb(query, k)
+        # top_scores = self.rrf(lex_top_scores, emb_scores, k)
+        return [self.index.chunks[chunk] for chunk in lex_top_scores]
 
     def search_dataset(
         self, questions_file: str, save_directory: str, k: int

@@ -3,9 +3,9 @@ import sys
 from types import FrameType
 
 
-def interrupt_handler(signal_num: int,
-                      frame: FrameType | None) -> None:
+def interrupt_handler(signal_num: int, frame: FrameType | None) -> None:
     print("\n\nOperation was stopped by the user")
+
     sys.exit(130)
 
 
@@ -15,7 +15,8 @@ if __name__ == "__main__":
     try:
         import fire
         from src.rag import RAG
-        fire.Fire(RAG("data/raw"))
+
+        fire.Fire(RAG("Test/conan"))
     except ModuleNotFoundError as e:
         print(e)
         sys.exit(1)

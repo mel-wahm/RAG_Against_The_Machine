@@ -95,7 +95,11 @@ class RAG:
         try:
             retriever = Retriever(index, emb)
             for chunk in retriever.search_query(str(query), k_val):
-                print(chunk)
+                print(Path(chunk.file_path).read_text()
+                      [
+                          chunk.first_character_index: chunk.last_character_index
+                      ])
+                print("\n\n\n", "🙂️" * 30)
         except Exception as e:
             print(f"Error during search: {e}")
 
